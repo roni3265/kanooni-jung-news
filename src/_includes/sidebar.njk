@@ -1,0 +1,7 @@
+{% from "macros.njk" import ad with context %}
+<aside>
+  {{ ad("side", "tall") }}
+  <div class="box"><h2><span>ट्रेंडिंग</span></h2>
+    <ol>{% for a in collections.articles | trending %}<li><a href="{{ a.url }}">{{ a.data.title }}</a></li>{% endfor %}</ol>
+  </div>
+</aside>

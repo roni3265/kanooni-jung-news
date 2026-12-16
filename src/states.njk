@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: राज्य की खबरें
+permalink: /state/
+---
+{% from "macros.njk" import ad %}
+<div class="page">
+  <div class="box">
+    <h1>राज्य की खबरें</h1>
+    {% for s in states %}
+      <h2><span><a href="/state/{{ s.slug }}/">{{ s.name }}</a></span></h2>
+      {% set items = collections.articles | byState(s.slug) | take(3) %}
+      {% if items.length %}<ul>{% for a in items %}<li><a href="{{ a.url }}">{{ a.data.title }}</a></li>{% endfor %}</ul>{% else %}<p>इस राज्य की खबरें जल्द आएँगी।</p>{% endif %}
+    {% endfor %}
+  </div>
+  {% include "sidebar.njk" %}
+</div>

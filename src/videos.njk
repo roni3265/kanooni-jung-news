@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: वीडियो
+permalink: /videos/
+---
+{% from "macros.njk" import ad %}
+<div class="page">
+  <div class="box">
+    <h1>वीडियो</h1>
+    {% if site.social.youtube %}<p><a class="send" href="{{ site.social.youtube }}" rel="noopener">हमारा YouTube चैनल देखें</a></p>{% endif %}
+    {% set shorts = collections.videos | shorts %}
+    {% if shorts.length %}<h2><span>शॉर्ट वीडियो</span></h2>
+    <div class="shorts">{% for v in shorts %}
+      {% if v.data.yt %}<a href="https://www.youtube.com/shorts/{{ v.data.yt }}" target="_blank" rel="noopener"><div class="img"><span><img src="https://i.ytimg.com/vi/{{ v.data.yt }}/hqdefault.jpg" alt="" loading="lazy"></span></div><h3>{{ v.data.title }}</h3></a>{% else %}<a href="#" data-video><div class="img"><span>▶</span></div><h3>{{ v.data.title }}</h3></a>{% endif %}{% endfor %}</div>{% endif %}
+    {% set lv = collections.videos | longVideos %}
+    {% if lv.length %}<h2><span>सभी वीडियो</span></h2>
+    <div class="cols">{% for v in lv %}
+      {% if v.data.yt %}<a class="vid" href="https://www.youtube.com/watch?v={{ v.data.yt }}" target="_blank" rel="noopener"><div class="img"><img src="https://i.ytimg.com/vi/{{ v.data.yt }}/hqdefault.jpg" alt="" loading="lazy"></div><h3>{{ v.data.title }}</h3></a>{% else %}<a class="vid" href="#" data-video><div class="img">▶</div><h3>{{ v.data.title }}</h3></a>{% endif %}{% endfor %}</div>{% endif %}
+  </div>
+  {% include "sidebar.njk" %}
+</div>
+{{ ad("footer", "") }}

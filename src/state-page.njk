@@ -1,0 +1,20 @@
+---
+layout: base.njk
+pagination:
+  data: states
+  size: 1
+  alias: st
+permalink: "/state/{{ st.slug }}/"
+eleventyComputed:
+  title: "{{ st.name }} की खबरें"
+---
+{% from "macros.njk" import ad, row with context %}
+<div class="page">
+  <div class="box">
+    <h1>{{ st.name }} की खबरें</h1>
+    <p class="crumb"><a href="/state/">सभी राज्य</a> › {{ st.name }}</p>
+    {% for a in collections.articles | byState(st.slug) | take(40) %}{{ row(a) }}{% else %}<p>इस राज्य की खबरें जल्द आएँगी।</p>{% endfor %}
+  </div>
+  {% include "sidebar.njk" %}
+</div>
+{{ ad("footer", "") }}

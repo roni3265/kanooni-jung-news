@@ -1,0 +1,9 @@
+---
+layout: page.njk
+title: हमारे बारे में
+permalink: /about/
+---
+<p>{{ site.name }} एक हिंदी न्यूज़ चैनल है, जो देश-दुनिया, राजनीति, अदालत, अपराध, खेल, मनोरंजन और बिजनेस की खबरें लाइव टीवी, वीडियो और वेबसाइट के ज़रिये आप तक पहुँचाता है।</p>
+<p>हमारा मक़सद है: सटीक, निष्पक्ष और आसान भाषा में खबर। कोई गलती हो तो हमारी <a href="/correction-policy/">करेक्शन पॉलिसी</a> के तहत हम उसे सुधारते हैं।</p>
+<h2><span>संपर्क</span></h2>
+<p>{% if site.email %}ईमेल: {{ site.email }}<br>{% endif %}{% if site.phone %}फ़ोन: {{ site.phone }}<br>{% endif %}{% if site.address %}पता: {{ site.address }}{% endif %}{% if not (site.email or site.phone or site.address) %}संपर्क जानकारी site.json में भरें।{% endif %}</p>

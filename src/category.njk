@@ -1,0 +1,21 @@
+---
+layout: base.njk
+pagination:
+  data: categories
+  size: 1
+  alias: cat
+permalink: "/{{ cat.slug }}/"
+eleventyComputed:
+  title: "{{ cat.name }}"
+---
+{% from "macros.njk" import ad, row with context %}
+{% set items = collections.articles | byCategory(cat.slug) %}
+<div class="page">
+  <div class="box">
+    <h1>{{ cat.name }}</h1>
+    {% if cat.group == "legal" %}<p class="crumb"><a href="/legal/">लीगल न्यूज़</a> › {{ cat.name }}</p>{% endif %}
+    {% for a in items | take(40) %}{{ row(a) }}{% else %}<p>इस श्रेणी की खबरें जल्द आएँगी।</p>{% endfor %}
+  </div>
+  {% include "sidebar.njk" %}
+</div>
+{{ ad("footer", "") }}

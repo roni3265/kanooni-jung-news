@@ -1,0 +1,49 @@
+---
+layout: base.njk
+---
+{% from "macros.njk" import thumb, ad, row with context %}
+{% set pageUrl = page.url | abs(site) %}
+<div class="page">
+<article class="box">
+  <p class="crumb"><a href="/">होम</a> › <a href="/{{ category }}/">{{ category | catName }}</a>{% if state %} › <a href="/state/{{ state }}/">{{ state | stateName }}</a>{% endif %}</p>
+  <h1>{{ title }}</h1>
+  {% if summary %}<p class="dek">{{ summary }}</p>{% endif %}
+  <p class="by"><b>{{ author or site.defaultAuthor }}</b> • <time datetime="{{ page.date | isoDate }}">{{ page.date | hiDate }}, {{ page.date | hiTime }}</time>{% if demo %} • <span class="tag">नमूना खबर</span>{% endif %}</p>
+
+  <div class="share">
+    <a href="https://wa.me/?text={{ (title + ' ' + pageUrl) | urlencode }}" rel="noopener" target="_blank">WhatsApp</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ pageUrl | urlencode }}" rel="noopener" target="_blank">Facebook</a>
+    <a href="https://twitter.com/intent/tweet?text={{ title | urlencode }}&url={{ pageUrl | urlencode }}" rel="noopener" target="_blank">X</a>
+    <button type="button" data-copy="{{ pageUrl }}">लिंक कॉपी</button>
+  </div>
+
+  {% if yt %}
+    <div class="vwrap"><iframe src="https://www.youtube.com/embed/{{ yt }}" title="{{ title }}" allowfullscreen loading="lazy"></iframe></div>
+  {% elif image %}
+    <figure><div class="img"><img src="{{ image }}" alt="{{ imageAlt or title }}"></div>{% if imageCaption %}<figcaption>{{ imageCaption }}</figcaption>{% endif %}</figure>
+  {% else %}
+    <div class="img">📰</div>
+  {% endif %}
+
+  <div class="body">{{ content | safe }}</div>
+
+  {% if tags %}<p class="tags">{% for t in tags | tagList %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+
+  {{ ad("inline", "") }}
+
+  <h2><span>और खबरें</span></h2>
+  {% for a in collections.articles | related(category, page.url, 4) %}{{ row(a) }}{% endfor %}
+
+  <script type="application/ld+json">{
+    "@context":"https://schema.org","@type":"NewsArticle",
+    "headline":{{ title | jsonStr | safe }},
+    "datePublished":"{{ page.date | isoDate }}",
+    "author":{"@type":"Person","name":{{ (author or site.defaultAuthor) | jsonStr | safe }}},
+    "publisher":{"@type":"Organization","name":{{ site.name | jsonStr | safe }},"logo":{"@type":"ImageObject","url":"{{ '/assets/logo.webp' | abs(site) }}"}},
+    "mainEntityOfPage":"{{ pageUrl }}"{% if image %},
+    "image":["{{ image | abs(site) }}"]{% endif %}
+  }</script>
+</article>
+{% include "sidebar.njk" %}
+</div>
+{{ ad("footer", "") }}

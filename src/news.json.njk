@@ -1,0 +1,5 @@
+---
+permalink: /news.json
+eleventyExcludeFromCollections: true
+---
+[{% for a in collections.articles | take(300) %}{"u":{{ a.url | jsonStr | safe }},"t":{{ a.data.title | jsonStr | safe }},"s":{{ (a.data.summary or "") | jsonStr | safe }},"c":{{ (a.data.category | catName) | jsonStr | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]

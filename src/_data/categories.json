@@ -1,0 +1,23 @@
+[
+  {"slug": "india", "name": "भारत", "group": "main"},
+  {"slug": "world", "name": "विश्व", "group": "main"},
+  {"slug": "politics", "name": "राजनीति", "group": "main"},
+  {"slug": "crime", "name": "जुर्म", "group": "main"},
+  {"slug": "entertainment", "name": "मनोरंजन", "group": "main"},
+  {"slug": "sports", "name": "खेल", "group": "main"},
+  {"slug": "business", "name": "बिजनेस", "group": "main"},
+  {"slug": "tech", "name": "टेक्नोलॉजी", "group": "main"},
+  {"slug": "health", "name": "हेल्थ", "group": "main"},
+  {"slug": "education", "name": "एजुकेशन", "group": "main"},
+  {"slug": "auto", "name": "ऑटो", "group": "main"},
+  {"slug": "religion", "name": "धर्म", "group": "main"},
+  {"slug": "lifestyle", "name": "लाइफस्टाइल", "group": "main"},
+  {"slug": "fact-check", "name": "फैक्ट चेक", "group": "special"},
+  {"slug": "explained", "name": "Explained", "group": "special"},
+  {"slug": "opinion", "name": "विचार", "group": "special"},
+  {"slug": "supreme-court", "name": "सुप्रीम कोर्ट", "group": "legal"},
+  {"slug": "high-court", "name": "हाई कोर्ट", "group": "legal"},
+  {"slug": "district-court", "name": "ज़िला अदालत", "group": "legal"},
+  {"slug": "rights", "name": "आपके अधिकार", "group": "legal"},
+  {"slug": "new-law", "name": "नया कानून", "group": "legal"}
+]

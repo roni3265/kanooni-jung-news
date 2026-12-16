@@ -1,0 +1,12 @@
+---
+layout: base.njk
+---
+{% from "macros.njk" import ad %}
+<div class="page">
+  <div class="box prose">
+    <h1>{{ title }}</h1>
+    {{ content | safe }}
+  </div>
+  {% include "sidebar.njk" %}
+</div>
+{{ ad("footer", "") }}

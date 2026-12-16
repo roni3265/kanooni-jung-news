@@ -1,0 +1,111 @@
+---
+layout: base.njk
+title: होम
+---
+{% from "macros.njk" import thumb, ad, row, mini with context %}
+{% set A = collections.articles %}
+{% set featured = A | flag("featured") %}
+{% set lead = featured[0] or A[0] %}
+{% set rest = A | without(lead) %}
+{% set breaking = A | flag("breaking") %}
+{% if not breaking.length %}{% set breaking = A | take(6) %}{% endif %}
+{% set vids = collections.videos %}
+
+{% if A.length %}
+<div class="brk" id="brk"><b>BREAKING NEWS</b><div><span>{% for i in [1, 2] %}{% for a in breaking | take(8) %}<a href="{{ a.url }}">{{ a.data.title }}</a> &nbsp;•&nbsp; {% endfor %}{% endfor %}</span></div><button class="ib" id="bx" aria-label="बंद करें">✕</button></div>
+{% endif %}
+
+<div class="chips"><button class="round" data-scroll="-1" aria-label="पीछे">‹</button><div id="chips">{% for q in site.chips %}<button data-q="{{ q }}">{{ q }}</button>{% endfor %}</div><button class="round" data-scroll="1" aria-label="आगे">›</button></div>
+
+{{ ad("top", "") }}
+
+{% if lead %}
+<div class="top">
+  <a class="box lead" href="{{ lead.url }}">
+    <h3>{{ lead.data.title }}</h3>
+    {{ thumb(lead) }}
+    <p>{{ lead.data.summary or (lead.data.category | catName) }}</p>
+  </a>
+  <div class="box"><h2><span>सुपरफ़ास्ट</span></h2>
+    {% for a in rest | take(5) %}{{ mini(a) }}{% endfor %}
+  </div>
+  {% include "sidebar.njk" %}
+</div>
+{% endif %}
+
+{# ---------- LIVE TV ---------- #}
+<section><div class="box livebox">
+  <h2><span>● LIVE TV</span></h2>
+  <div class="livewrap">
+    <div id="player">{% if site.liveId %}<div class="vwrap"><iframe src="https://www.youtube.com/embed/{{ site.liveId }}" title="Live TV" allowfullscreen loading="lazy"></iframe></div>{% else %}<div class="img">▶</div>{% endif %}</div>
+    <div><h3>{{ site.shortName }} Live</h3><p>चौबीसों घंटे लाइव प्रसारण देखें।</p><a class="send" href="/live/">पूरी स्क्रीन पर देखें</a></div>
+  </div>
+</div></section>
+
+{# ---------- शॉर्ट वीडियो ---------- #}
+{% set shorts = vids | shorts %}
+{% if shorts.length %}
+<section><div class="box"><h2><span><a href="/videos/">शॉर्ट वीडियो</a></span></h2>
+  <div class="shorts">{% for v in shorts | take(10) %}
+    {% if v.data.yt %}<a href="https://www.youtube.com/shorts/{{ v.data.yt }}" target="_blank" rel="noopener">{% else %}<a href="#" data-video>{% endif %}
+      <div class="img"><span>{% if v.data.yt %}<img src="https://i.ytimg.com/vi/{{ v.data.yt }}/hqdefault.jpg" alt="" loading="lazy">{% else %}▶{% endif %}</span></div><h3>{{ v.data.title }}</h3></a>{% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+{# ---------- बड़ी ख़बरें ---------- #}
+<section><div class="box"><h2><span>बड़ी ख़बरें</span></h2>
+  <div class="cols">{% for a in rest | take(6, 5) %}<a class="card" href="{{ a.url }}">{{ thumb(a) }}<h3>{{ a.data.title }}</h3><p>{{ a.data.category | catName }}</p></a>{% endfor %}</div>
+</div></section>
+
+{# ---------- राज्यवार ---------- #}
+<section><div class="box"><h2><span><a href="/state/">राज्यवार खबरें</a></span></h2>
+  <div class="tabs" role="tablist">{% for s in states %}<button role="tab" data-tab="st-{{ s.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ s.name }}</button>{% endfor %}</div>
+  {% for s in states %}
+  <div class="tabpanel" id="st-{{ s.slug }}"{% if not loop.first %} hidden{% endif %}>
+    {% set items = A | byState(s.slug) | take(5) %}
+    {% if items.length %}<ul>{% for a in items %}<li><a href="{{ a.url }}">{{ a.data.title }}</a></li>{% endfor %}</ul>
+    {% else %}<p>इस राज्य की खबरें जल्द आएँगी।</p>{% endif %}
+    <p><a href="/state/{{ s.slug }}/">{{ s.name }} की सभी खबरें ›</a></p>
+  </div>
+  {% endfor %}
+</div></section>
+
+{{ ad("inline", "") }}
+
+{# ---------- श्रेणी-वार ब्लॉक ---------- #}
+<section class="cols">
+{% for slug in site.homeBlocks %}
+  {% set items = A | byCategory(slug) | take(5) %}
+  {% if items.length %}
+  <div class="box"><h2><span><a href="/{{ slug }}/">{{ slug | catName }}</a></span></h2>
+    <a href="{{ items[0].url }}">{{ thumb(items[0]) }}</a>
+    <ul>{% for a in items %}<li><a href="{{ a.url }}">{{ a.data.title }}</a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+{% endfor %}
+</section>
+
+{# ---------- वीडियो ---------- #}
+{% set lv = vids | longVideos %}
+{% if lv.length %}
+<section><div class="box"><h2><span><a href="/videos/">वीडियो</a></span></h2>
+  <div class="cols">{% for v in lv | take(6) %}
+    {% if v.data.yt %}<a class="vid" href="https://www.youtube.com/watch?v={{ v.data.yt }}" target="_blank" rel="noopener"><div class="img"><img src="https://i.ytimg.com/vi/{{ v.data.yt }}/hqdefault.jpg" alt="" loading="lazy"></div>{% else %}<a class="vid" href="#" data-video><div class="img">▶</div>{% endif %}<h3>{{ v.data.title }}</h3></a>{% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+{# ---------- हमें फ़ॉलो करें ---------- #}
+<section><div class="box follow"><h2><span>हमसे जुड़ें</span></h2>
+  <p class="soc">
+    {% if site.whatsappChannel %}<a class="send" href="{{ site.whatsappChannel }}" rel="noopener">WhatsApp चैनल</a>{% endif %}
+    {% if site.social.youtube %}<a class="send" href="{{ site.social.youtube }}" rel="noopener">YouTube</a>{% endif %}
+    {% if site.social.facebook %}<a class="send" href="{{ site.social.facebook }}" rel="noopener">Facebook</a>{% endif %}
+    {% if site.social.x %}<a class="send" href="{{ site.social.x }}" rel="noopener">X</a>{% endif %}
+    {% if site.social.instagram %}<a class="send" href="{{ site.social.instagram }}" rel="noopener">Instagram</a>{% endif %}
+    {% if not (site.whatsappChannel or site.social.youtube or site.social.facebook or site.social.x or site.social.instagram) %}<span>सोशल लिंक site.json में जोड़ें।</span>{% endif %}
+  </p>
+</div></section>
+
+{{ ad("footer", "") }}

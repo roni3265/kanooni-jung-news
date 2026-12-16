@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Live TV
+permalink: /live/
+---
+{% from "macros.njk" import ad %}
+<div class="page">
+  <div class="box">
+    <h1>Live TV</h1>
+    {% if site.liveId and site.liveIdEn %}<div class="tabs"><button data-tab="lv-hi" aria-selected="true">हिंदी</button><button data-tab="lv-en" aria-selected="false">English</button></div>{% endif %}
+    <div class="tabpanel" id="lv-hi">
+      {% if site.liveId %}<div class="vwrap"><iframe src="https://www.youtube.com/embed/{{ site.liveId }}" title="Live TV" allowfullscreen></iframe></div>
+      {% else %}<div class="img">▶</div><p>YouTube live की video ID site.json में `liveId` में डालते ही प्रसारण यहाँ चलेगा।</p>{% endif %}
+    </div>
+    {% if site.liveIdEn %}<div class="tabpanel" id="lv-en" hidden><div class="vwrap"><iframe src="https://www.youtube.com/embed/{{ site.liveIdEn }}" title="Live TV English" allowfullscreen></iframe></div></div>{% endif %}
+  </div>
+  {% include "sidebar.njk" %}
+</div>
+{{ ad("footer", "") }}

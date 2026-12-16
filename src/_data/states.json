@@ -1,0 +1,15 @@
+[
+  {"slug": "up", "name": "उत्तर प्रदेश"},
+  {"slug": "delhi", "name": "दिल्ली"},
+  {"slug": "bihar", "name": "बिहार"},
+  {"slug": "rajasthan", "name": "राजस्थान"},
+  {"slug": "mp", "name": "मध्य प्रदेश"},
+  {"slug": "haryana", "name": "हरियाणा"},
+  {"slug": "punjab", "name": "पंजाब"},
+  {"slug": "maharashtra", "name": "महाराष्ट्र"},
+  {"slug": "uttarakhand", "name": "उत्तराखंड"},
+  {"slug": "jharkhand", "name": "झारखंड"},
+  {"slug": "chhattisgarh", "name": "छत्तीसगढ़"},
+  {"slug": "gujarat", "name": "गुजरात"},
+  {"slug": "west-bengal", "name": "पश्चिम बंगाल"}
+]

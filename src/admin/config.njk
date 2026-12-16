@@ -1,0 +1,110 @@
+---
+permalink: /admin/config.yml
+eleventyExcludeFromCollections: true
+---
+# Yeh file site ke categories.json / states.json se apne aap banti hai.
+# Sirf `repo:` aur `base_url:` apne hisaab se badlein (README me likha hai).
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/kanooni-jung-news
+  branch: main
+  base_url: {{ site.url }}
+  auth_endpoint: api/auth
+
+# Laptop par test karne ke liye (npm run cms alag terminal me chalayein)
+local_backend: true
+
+# Reporter draft banayega -> Editor "Ready" karega -> Publish karte hi site live
+publish_mode: editorial_workflow
+
+locale: hi
+media_folder: src/uploads
+public_folder: /uploads
+
+collections:
+  - name: articles
+    label: खबरें
+    label_singular: खबर
+    folder: src/articles
+    create: true
+    extension: md
+    identifier_field: slug
+    slug: "{% raw %}{{year}}-{{month}}-{{day}}-{{slug}}{% endraw %}"
+    summary: "{% raw %}{{title}} ({{category}}){% endraw %}"
+    sortable_fields: ["date", "title", "category"]
+    fields:
+      - {label: "शीर्षक", name: title, widget: string}
+      - {label: "URL नाम (सिर्फ़ English, छोटे अक्षर, बीच में -)", name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "सिर्फ़ a-z, 0-9 और - इस्तेमाल करें"]}
+      - {label: "श्रेणी", name: category, widget: select, options: [{% for c in categories %}{label: "{{ c.name }}", value: "{{ c.slug }}"}{% if not loop.last %}, {% endif %}{% endfor %}]}
+      - {label: "राज्य (ज़रूरी हो तो)", name: state, widget: select, required: false, options: [{% for s in states %}{label: "{{ s.name }}", value: "{{ s.slug }}"}{% if not loop.last %}, {% endif %}{% endfor %}]}
+      - {label: "समय", name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "DD/MM/YYYY", time_format: "HH:mm"}
+      - {label: "रिपोर्टर / लेखक", name: author, widget: string, required: false}
+      - {label: "सारांश (1-2 लाइन)", name: summary, widget: text, required: false}
+      - {label: "फ़ोटो", name: image, widget: image, required: false, hint: "300 KB से छोटी रखें"}
+      - {label: "फ़ोटो कैप्शन", name: imageCaption, widget: string, required: false}
+      - {label: "YouTube वीडियो ID (अगर खबर में वीडियो है)", name: yt, widget: string, required: false}
+      - {label: "टैग (comma से अलग)", name: tags, widget: string, required: false}
+      - {label: "मुख्य खबर (होम पेज पर बड़ी)", name: featured, widget: boolean, default: false}
+      - {label: "ब्रेकिंग", name: breaking, widget: boolean, default: false}
+      - {label: "ट्रेंडिंग", name: trending, widget: boolean, default: false}
+      - {label: "खबर का text", name: body, widget: markdown}
+
+  - name: videos
+    label: वीडियो
+    label_singular: वीडियो
+    folder: src/videos
+    create: true
+    extension: md
+    identifier_field: slug
+    slug: "{% raw %}{{year}}-{{month}}-{{day}}-{{slug}}{% endraw %}"
+    fields:
+      - {label: "शीर्षक", name: title, widget: string}
+      - {label: "URL नाम (English)", name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "सिर्फ़ a-z, 0-9 और -"]}
+      - {label: "YouTube वीडियो ID", name: yt, widget: string}
+      - {label: "शॉर्ट वीडियो है?", name: short, widget: boolean, default: false}
+      - {label: "समय", name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "DD/MM/YYYY", time_format: "HH:mm"}
+
+  - name: settings
+    label: साइट सेटिंग
+    files:
+      - name: site
+        label: साइट की जानकारी, Live TV, विज्ञापन
+        file: src/_data/site.json
+        format: json
+        fields:
+          - {label: "चैनल का नाम", name: name, widget: string}
+          - {label: "छोटा नाम", name: shortName, widget: string}
+          - {label: "टैगलाइन", name: tagline, widget: string}
+          - {label: "साइट विवरण (Google के लिए)", name: description, widget: text}
+          - {label: "साइट का पता (https://...)", name: url, widget: string}
+          - {label: "ईमेल", name: email, widget: string, required: false}
+          - {label: "फ़ोन", name: phone, widget: string, required: false}
+          - {label: "पता", name: address, widget: string, required: false}
+          - {label: "डिफ़ॉल्ट लेखक", name: defaultAuthor, widget: string}
+          - {label: "डेमो मोड (असली खबरें आने पर बंद करें)", name: demo, widget: boolean}
+          - {label: "खाली विज्ञापन-जगह दिखाएँ", name: adPlaceholders, widget: boolean}
+          - {label: "WhatsApp नंबर (91 से शुरू, बिना + या space)", name: whatsapp, widget: string, required: false}
+          - {label: "WhatsApp चैनल का लिंक", name: whatsappChannel, widget: string, required: false}
+          - {label: "Live TV YouTube ID (हिंदी)", name: liveId, widget: string, required: false}
+          - {label: "Live TV YouTube ID (English)", name: liveIdEn, widget: string, required: false}
+          - label: सोशल लिंक
+            name: social
+            widget: object
+            fields:
+              - {label: "YouTube", name: youtube, widget: string, required: false}
+              - {label: "Facebook", name: facebook, widget: string, required: false}
+              - {label: "X", name: x, widget: string, required: false}
+              - {label: "Instagram", name: instagram, widget: string, required: false}
+          - label: विज्ञापन
+            name: ads
+            widget: object
+            fields:
+              {% for slot in ["top", "side", "inline", "footer"] %}
+              - label: "{{ slot }}"
+                name: {{ slot }}
+                widget: object
+                fields:
+                  - {label: "फ़ोटो", name: image, widget: image, required: false}
+                  - {label: "लिंक", name: link, widget: string, required: false}
+              {% endfor %}
+          - {label: "सर्च के सुझाव (chips)", name: chips, widget: list}

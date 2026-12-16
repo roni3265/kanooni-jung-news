@@ -1,0 +1,46 @@
+{
+  "name": "Kanooni Jung News Network",
+  "shortName": "कानूनी जंग",
+  "tagline": "देश-दुनिया की हर खबर, सबसे पहले",
+  "description": "कानूनी जंग न्यूज़ नेटवर्क: ताज़ा खबरें, लाइव टीवी, वीडियो, अदालत, अपराध, राजनीति, खेल, मनोरंजन और बिजनेस की खबरें हिंदी में।",
+  "url": "https://YOUR-SITE.pages.dev",
+  "email": "",
+  "address": "",
+  "phone": "",
+  "defaultAuthor": "कानूनी जंग डेस्क",
+  "demo": true,
+  "adPlaceholders": true,
+  "whatsapp": "",
+  "whatsappChannel": "",
+  "liveId": "",
+  "liveIdEn": "",
+  "social": {
+    "youtube": "",
+    "facebook": "",
+    "x": "",
+    "instagram": ""
+  },
+  "ads": {
+    "top": { "image": "", "link": "" },
+    "side": { "image": "", "link": "" },
+    "inline": { "image": "", "link": "" },
+    "footer": { "image": "", "link": "" }
+  },
+  "chips": ["सुप्रीम कोर्ट", "हाई कोर्ट", "चुनाव", "क्रिकेट", "बजट", "मौसम", "FIR", "साइबर ठगी", "शेयर बाज़ार", "बॉलीवुड"],
+  "nav": [
+    { "url": "/", "name": "होम" },
+    { "url": "/india/", "name": "भारत" },
+    { "url": "/state/", "name": "राज्य" },
+    { "url": "/world/", "name": "विश्व" },
+    { "url": "/politics/", "name": "राजनीति" },
+    { "url": "/crime/", "name": "जुर्म" },
+    { "url": "/legal/", "name": "लीगल न्यूज़" },
+    { "url": "/entertainment/", "name": "मनोरंजन" },
+    { "url": "/sports/", "name": "खेल" },
+    { "url": "/business/", "name": "बिजनेस" },
+    { "url": "/tech/", "name": "टेक्नोलॉजी" },
+    { "url": "/fact-check/", "name": "फैक्ट चेक" },
+    { "url": "/videos/", "name": "वीडियो" }
+  ],
+  "homeBlocks": ["india", "politics", "crime", "supreme-court", "high-court", "district-court", "rights", "new-law", "entertainment", "sports", "business", "tech", "health", "religion"]
+}

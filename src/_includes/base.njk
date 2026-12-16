@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{% set pageTitle = (title + " | " + site.shortName) if (title and page.url != "/") else (site.shortName + " – " + site.tagline) %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ (summary or site.description) | striptags | truncate(160) }}">
+<link rel="canonical" href="{{ page.url | abs(site) }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{{ 'article' if isArticle else 'website' }}">
+<meta property="og:title" content="{{ title or site.shortName }}">
+<meta property="og:description" content="{{ (summary or site.description) | striptags | truncate(200) }}">
+<meta property="og:url" content="{{ page.url | abs(site) }}">
+<meta property="og:image" content="{{ (image or '/assets/logo.webp') | abs(site) }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="{{ site.shortName }}" href="/feed.xml">
+<link rel="icon" href="/assets/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+{% if site.demo %}<div class="strip"><div class="wrap"><span id="date"></span><span>डेमो: सभी खबरें नमूना हैं</span></div></div>{% else %}<div class="strip"><div class="wrap"><span id="date"></span><span>{{ site.tagline }}</span></div></div>{% endif %}
+
+<header class="head"><div class="wrap">
+  <button class="ib" data-panel="all" aria-label="मेन्यू">☰</button>
+  <a class="logo" href="/"><img src="/assets/logo.webp" alt="{{ site.name }}"></a>
+  <div class="drops">
+    <div class="drop"><button data-drop aria-expanded="false">राज्य ▾</button><div class="menu" hidden>{% for s in states %}<a href="/state/{{ s.slug }}/">{{ s.name }}</a>{% endfor %}</div></div>
+    <div class="drop"><button data-drop aria-expanded="false">लीगल ▾</button><div class="menu" hidden>{% for c in categories %}{% if c.group == "legal" %}<a href="/{{ c.slug }}/">{{ c.name }}</a>{% endif %}{% endfor %}</div></div>
+    <div class="drop"><button data-drop aria-expanded="false">और ▾</button><div class="menu" hidden>{% for c in categories %}{% if c.group != "legal" %}<a href="/{{ c.slug }}/">{{ c.name }}</a>{% endif %}{% endfor %}</div></div>
+  </div>
+  <div class="acts">
+    <button class="ib" data-panel="search" aria-label="खोजें">🔍</button>
+    <button class="ib" data-panel="bell" aria-label="सूचनाएँ">🔔</button>
+    <a class="live" href="/live/">● LIVE</a>
+  </div>
+</div></header>
+
+<nav class="cats" aria-label="मुख्य श्रेणियाँ"><div class="wrap">
+{% for n in site.nav %}<a href="{{ n.url }}"{% if (n.url == "/" and page.url == "/") or (n.url != "/" and page.url.startsWith(n.url)) %} class="on"{% endif %}>{{ n.name }}</a>{% endfor %}
+</div></nav>
+
+<main class="wrap"><div class="panel" id="panel" hidden></div>
+{{ content | safe }}
+</main>
+
+{# ☰ मेन्यू की सूची: JS इसे panel में दिखाता है #}
+<div id="allmenu" hidden>
+  <a href="/">होम</a><a href="/state/">राज्य</a><a href="/legal/">लीगल न्यूज़</a>
+  {% for c in categories %}<a href="/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}
+  <a href="/videos/">वीडियो</a><a href="/live/">Live TV</a><a href="/about/">हमारे बारे में</a><a href="/contact/">संपर्क</a><a href="/advertise/">विज्ञापन दें</a>
+</div>
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><b>{{ site.name }}</b><p>{{ site.tagline }}</p>
+      <p class="soc">
+        {% if site.whatsappChannel %}<a href="{{ site.whatsappChannel }}" rel="noopener">WhatsApp चैनल</a>{% endif %}
+        {% if site.social.youtube %}<a href="{{ site.social.youtube }}" rel="noopener">YouTube</a>{% endif %}
+        {% if site.social.facebook %}<a href="{{ site.social.facebook }}" rel="noopener">Facebook</a>{% endif %}
+        {% if site.social.x %}<a href="{{ site.social.x }}" rel="noopener">X</a>{% endif %}
+        {% if site.social.instagram %}<a href="{{ site.social.instagram }}" rel="noopener">Instagram</a>{% endif %}
+        <a href="/feed.xml">RSS</a>
+      </p>
+    </div>
+    <div><b>श्रेणियाँ</b><p class="fl">{% for c in categories %}<a href="/{{ c.slug }}/">{{ c.name }}</a> {% endfor %}</p></div>
+    <div><b>कंपनी</b><p class="fl"><a href="/about/">हमारे बारे में</a> <a href="/contact/">संपर्क करें</a> <a href="/advertise/">विज्ञापन दें</a> <a href="/privacy/">प्राइवेसी पॉलिसी</a> <a href="/terms/">नियम और शर्तें</a> <a href="/correction-policy/">करेक्शन पॉलिसी</a> <a href="/complaint/">शिकायत निवारण</a></p></div>
+  </div>
+  <p>© {{ year }} {{ site.name }}। यहाँ दी गई कानूनी जानकारी कानूनी सलाह नहीं है।</p>
+</div></footer>
+
+<div class="bar"><a href="/">होम</a><a href="/videos/">वीडियो</a><a href="/live/">Live TV</a><a href="#" data-panel="all">मेन्यू</a></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>window.KJ={whatsapp:{{ site.whatsapp | jsonStr | safe }}};</script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

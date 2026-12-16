@@ -1,0 +1,14 @@
+---
+layout: page.njk
+title: संपर्क / खबर भेजें
+permalink: /contact/
+---
+<p>कोई खबर, वीडियो या सुझाव हो तो भेजें। {% if site.whatsapp %}संदेश सीधे हमारे WhatsApp पर पहुँचेगा।{% else %}संदेश तैयार होगा, उसे कॉपी करके हमें भेजें।{% endif %}</p>
+<form data-form="खबर">
+  <input placeholder="आपका नाम" aria-label="आपका नाम" required>
+  <input placeholder="मोबाइल नंबर" aria-label="मोबाइल नंबर" inputmode="tel" required>
+  <textarea rows="4" placeholder="अपनी खबर लिखें" aria-label="अपनी खबर लिखें" required></textarea>
+  <button class="send">संदेश तैयार करें</button>
+  <div class="out" hidden><textarea rows="5" readonly aria-label="तैयार संदेश"></textarea><button type="button" class="send copy">कॉपी करें</button></div>
+</form>
+{% if site.email %}<p>ईमेल: {{ site.email }}</p>{% endif %}

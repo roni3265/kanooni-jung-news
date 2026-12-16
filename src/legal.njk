@@ -1,0 +1,16 @@
+---
+layout: base.njk
+title: लीगल न्यूज़
+permalink: /legal/
+---
+{% from "macros.njk" import ad, row with context %}
+<div class="page">
+  <div class="box">
+    <h1>लीगल न्यूज़</h1>
+    <p>अदालतों के फ़ैसले, नए कानून और आपके अधिकार।</p>
+    <p class="chipline">{% for c in categories %}{% if c.group == "legal" %}<a class="round" href="/{{ c.slug }}/">{{ c.name }}</a> {% endif %}{% endfor %}</p>
+    {% for a in collections.articles | byGroup("legal") | take(30) %}{{ row(a) }}{% else %}<p>खबरें जल्द आएँगी।</p>{% endfor %}
+  </div>
+  {% include "sidebar.njk" %}
+</div>
+{{ ad("footer", "") }}

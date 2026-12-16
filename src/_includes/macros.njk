@@ -1,0 +1,24 @@
+{# Chhote reusable tukde. Import: {% from "macros.njk" import thumb, ad, row with context %} #}
+
+{% macro thumb(a) %}
+{% if a.data.image %}<div class="img"><img src="{{ a.data.image }}" alt="{{ a.data.title }}" loading="lazy"></div>{% else %}<div class="img">📰</div>{% endif %}
+{% endmacro %}
+
+{% macro ad(slot, cls) %}
+{% set x = site.ads[slot] %}
+{% if x and x.image %}
+<div class="ad {{ cls }}"><small>विज्ञापन</small><a href="{{ x.link or '/advertise/' }}" rel="sponsored noopener" target="_blank"><img src="{{ x.image }}" alt="विज्ञापन"></a></div>
+{% elif site.adPlaceholders %}
+<div class="ad {{ cls }}">विज्ञापन<a class="slot" href="/advertise/">यहाँ आपका विज्ञापन लग सकता है</a></div>
+{% endif %}
+{% endmacro %}
+
+{# image + title + category list row #}
+{% macro row(a) %}
+<a class="row" href="{{ a.url }}">{{ thumb(a) }}<div><h3>{{ a.data.title }}</h3><p>{{ a.data.category | catName }} • {{ a.date | hiDate }}</p></div></a>
+{% endmacro %}
+
+{# chhota thumbnail wala row #}
+{% macro mini(a) %}
+<a class="row thumb" href="{{ a.url }}">{{ thumb(a) }}<b>{{ a.data.title }}</b></a>
+{% endmacro %}

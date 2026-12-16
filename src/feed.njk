@@ -1,0 +1,18 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel>
+<title>{{ site.name | escape }}</title>
+<link>{{ site.url }}</link>
+<description>{{ site.description | escape }}</description>
+<language>hi</language>
+{% for a in collections.articles | take(30) %}<item>
+<title>{{ a.data.title | escape }}</title>
+<link>{{ a.url | abs(site) }}</link>
+<guid>{{ a.url | abs(site) }}</guid>
+<pubDate>{{ a.date | rssDate }}</pubDate>
+<description>{{ (a.data.summary or "") | escape }}</description>
+</item>
+{% endfor %}</channel></rss>
